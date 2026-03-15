@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>🔥 Age Master AI</title>
+<style>
+/* ===== BODY & BOX ===== */
+body{
+  margin:0;
+  font-family:tahoma;
+  overflow:hidden;
+  background:black;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  transition:0.5s;
+}
+canvas{position:fixed;top:0;left:0;z-index:-1;}
+.box{
+  background:rgba(0,0,0,0.7);
+  padding:30px;
+  border-radius:20px;
+  width:360px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 40px #ff512f;
+  animation:fade 1s;
+}
+@keyframes fade{
+  from{opacity:0;transform:scale(0.8);}
+  to{opacity:1;transform:scale(1);}
+}
+input{width:90%;padding:12px;margin:6px;border:none;border-radius:10px;font-size:16px;text-align:center;}
+button{
+  width:90%;padding:12px;margin:6px;border:none;border-radius:10px;font-size:16px;cursor:pointer;
+  background:linear-gradient(45deg,#ff512f,#f09819);color:white;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+.result{margin-top:15px;line-height:1.9;font-size:16px;animation:fade 0.7s;}
+.dev{margin-top:10px;opacity:0.7;font-size:13px;}
+.fire{font-size:25px;margin-top:10px;}
+#app{display:none;}
+</style>
+</head>
+<body>
+
+<!-- ===== صوت الأزرار ===== -->
+<audio id="sound"><source src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+
+<!-- ===== صفحة تسجيل الدخول ===== -->
+<div class="box" id="login">
+  <h2>🔐 تسجيل الدخول</h2>
+  <input type="password" id="pass" placeholder="ادخل الباسورد">
+  <button onclick="login()">دخول</button>
+</div>
+
+<!-- ===== الصفحة الرئيسية ===== -->
+<div class="box" id="app">
+  <h2>🔥 Age Master AI</h2>
+  <button onclick="openAge()">🎂 حساب العمر</button>
+  <button onclick="aiPage()">🤖 الذكاء الاصطناعي</button>
+  <button onclick="statsPage()">📊 إحصائيات حياتك</button>
+  <button onclick="timeMachine()">⏳ آلة الزمن</button>
+  <button onclick="theme()">🎨 تغيير الثيم</button>
+  <div class="result" id="result"></div>
+  <div class="fire" id="fire"></div>
+  <div class="dev">Dev: @ll00vvl</div>
+</div>
+
+<script>
+/* ===== تسجيل الدخول ===== */
+function login(){
+  let p=document.getElementById("pass").value;
+  if(p==="Hero"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("app").style.display="block";
+  } else { alert("❌ الباسورد غلط"); }
+}
+
+/* ===== الثيم ===== */
+let dark=true;
+function theme(){
+  if(dark){
+    document.body.style.background="#f4f4f4";document.body.style.color="black";
+    dark=false;
+  } else {
+    document.body.style.background="black";document.body.style.color="white";
+    dark=true;
+  }
+}
+
+/* ===== عداد العمر ===== */
+let ageInterval;
+let birthDate;
+
+function openAge(){
+  clearInterval(ageInterval);
+  let y=prompt("ادخل سنة الميلاد (YYYY)");
+  let m=prompt("ادخل الشهر (1-12)");
+  let d=prompt("ادخل اليوم (1-31)");
+  birthDate=new Date(y,m-1,d);
+  ageInterval=setInterval(calcAge,1000);
+}
+
+function calcAge(){
+  let now=new Date();
+  let diff=now-birthDate;
+  let seconds=Math.floor(diff/1000);
+  let minutes=Math.floor(seconds/60);
+  let hours=Math.floor(minutes/60);
+  let days=Math.floor(hours/24);
+  let months=Math.floor(days/30);
+  let years=Math.floor(days/365);
+  let names=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  let bornDay=names[birthDate.getDay()];
+  // باقي عيد الميلاد
+  let nextBirthday=new Date(now.getFullYear(),birthDate.getMonth(),birthDate.getDate());
+  if(nextBirthday<now){nextBirthday.setFullYear(now.getFullYear()+1);}
+  let daysLeft=Math.floor((nextBirthday-now)/(1000*60*60*24));
+  document.getElementById("result").innerHTML=
+  "🎂 العمر: "+years+" سنة<br>"+
+  "📅 الاشهر: "+months+"<br>"+
+  "📆 الايام: "+days+"<br>"+
+  "⏰ الساعات: "+hours+"<br>"+
+  "⏱ الدقائق: "+minutes+"<br>"+
+  "⌛ الثواني: "+seconds+"<br>"+
+  "🗓 يوم الولادة: "+bornDay+"<br>"+
+  "🎉 باقي لعيد ميلادك: "+daysLeft+" يوم";
+  // احتفال عيد الميلاد
+  if(daysLeft===0){document.getElementById("fire").innerHTML="🎂🎆🎉 عيد ميلاد سعيد 🎉🎆🎂";}
+}
+
+/* ===== الذكاء الاصطناعي ===== */
+function aiPage(){
+  if(!birthDate){alert("أولاً احسب عمرك!"); return;}
+  let years=Math.floor((new Date()-birthDate)/(1000*60*60*24*365));
+  let advice="";
+  if(years<18){advice="🤖 نصيحة: ركز على التعلم وبناء نفسك 📚";}
+  else if(years>=18 && years<30){advice="🤖 نصيحة: هذا أفضل وقت لبناء مستقبلك 🚀";}
+  else if(years>=30 && years<50){advice="🤖 نصيحة: حافظ على توازنك بين العمل والحياة ⚖️";}
+  else{advice="🤖 نصيحة: الصحة والراحة أهم شيء الآن 💙";}
+  document.getElementById("result").innerHTML+= "<br><br>"+advice;
+}
+
+/* ===== إحصائيات حياتك ===== */
+function statsPage(){
+  if(!birthDate){alert("أولاً احسب عمرك!"); return;}
+  let ageDays=Math.floor((new Date()-birthDate)/(1000*60*60*24));
+  let sleep=Math.floor(ageDays*8); // ساعات نوم تقريبية
+  let meals=Math.floor(ageDays*3);
+  let steps=Math.floor(ageDays*10000);
+  document.getElementById("result").innerHTML+=
+  "<br><br>📊 إحصائيات حياتك:<br>"+
+  "😴 عدد ساعات النوم تقريبياً: "+sleep+" ساعة<br>"+
+  "🍔 عدد الوجبات تقريبياً: "+meals+" وجبات<br>"+
+  "🚶 عدد الخطوات تقريبياً: "+steps+" خطوة";
+}
+
+/* ===== آلة الزمن ===== */
+function timeMachine(){
+  if(!birthDate){alert("أولاً احسب عمرك!"); return;}
+  let y=prompt("ادخل السنة المستقبلية");
+  let future=new Date(y,birthDate.getMonth(),birthDate.getDate());
+  let age=Math.floor((future-birthDate)/(1000*60*60*24*365));
+  document.getElementById("result").innerHTML+="<br><br>⏳ في سنة "+y+" سيكون عمرك: "+age+" سنة";
+}
+
+/* ===== خلفية نجوم متحركة ===== */
+let canvas=document.createElement("canvas");
+document.body.appendChild(canvas);
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+let stars=[];
+for(let i=0;i<200;i++){stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*2,dx:Math.random()*0.5-0.25,dy:Math.random()*0.5-0.25});}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill();
+    s.x+=s.dx;s.y+=s.dy;
+    if(s.x>canvas.width)s.x=0;if(s.x<0)s.x=canvas.width;
+    if(s.y>canvas.height)s.y=0;if(s.y<0)s.y=canvas.height;
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+</script>
+</body>
+</html>
